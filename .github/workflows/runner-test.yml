@@ -1,23 +1,12 @@
 
-name: EC2 Runner Test
+name: Runner Test
 
 on:
   workflow_dispatch:
 
 jobs:
   test:
-    name: Test EC2 Runner
-    runs-on: [self-hosted, linux, x64]
-    timeout-minutes: 3
-
+    runs-on: self-hosted
     steps:
-      - name: Identify Runner
-        run: |
-          echo "Hello from EC2!"
-          echo "Hostname: $(hostname)"
-          echo "User: $(whoami)"
-          echo "OS: $(uname -s)"
-          echo "Architecture: $(uname -m)"
-
-      - name: Verify Docker
-        run: docker --version
+      - name: Hello
+        run: echo "Hello from EC2 self-hosted runner!"
