@@ -3,30 +3,21 @@ name: EC2 Runner Test
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 jobs:
-  runner-test:
-    name: Test Self-Hosted Runner
-    runs-on: [self-hosted, Linux, X64]
+  test:
+    name: Test EC2 Runner
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 3
 
     steps:
-      - name: Confirm Runner
+      - name: Identify Runner
         run: |
-          echo "Hello from GitHub Actions!"
-          echo "Runner: $RUNNER_NAME"
-          echo "OS: $RUNNER_OS"
-          echo "Architecture: $RUNNER_ARCH"
+          echo "Hello from EC2!"
+          echo "Hostname: $(hostname)"
+          echo "User: $(whoami)"
+          echo "OS: $(uname -s)"
+          echo "Architecture: $(uname -m)"
 
-      - name: Check System
-        run: |
-          whoami
-          hostname
-          uname -a
-
-      - name: Check Docker
-        run: |
-          docker --version
-          docker info
+      - name: Verify Docker
+        run: docker --version
