@@ -1,12 +1,23 @@
 
-name: Runner Test
+name: EC2 Runner Test
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   test:
-    runs-on: self-hosted
+    name: Test EC2 Runner
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 5
+
     steps:
-      - name: Hello
-        run: echo "Hello from EC2 self-hosted runner!"
+      - name: Display Runner Information
+        run: |
+          echo "EC2 SELF HOSTED RUNNER"
+          echo "Hostname: $(hostname)"
+          echo "User: $(whoami)"
+          echo "OS: $(uname -s)"
+          echo "Date: $(date)"
