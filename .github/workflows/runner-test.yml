@@ -1,0 +1,13 @@
+
+name: Runner Diagnostic
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify Runner
+        run: echo "GitHub hosted runner works!"
