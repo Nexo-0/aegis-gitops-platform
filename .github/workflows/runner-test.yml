@@ -1,13 +1,32 @@
 
-name: Runner Diagnostic
+name: EC2 Runner Test
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  runner-test:
+    name: Test Self-Hosted Runner
+    runs-on: [self-hosted, Linux, X64]
 
     steps:
-      - name: Verify Runner
-        run: echo "GitHub hosted runner works!"
+      - name: Confirm Runner
+        run: |
+          echo "Hello from GitHub Actions!"
+          echo "Runner: $RUNNER_NAME"
+          echo "OS: $RUNNER_OS"
+          echo "Architecture: $RUNNER_ARCH"
+
+      - name: Check System
+        run: |
+          whoami
+          hostname
+          uname -a
+
+      - name: Check Docker
+        run: |
+          docker --version
+          docker info
